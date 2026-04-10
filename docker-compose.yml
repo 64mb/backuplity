@@ -1,0 +1,34 @@
+services:
+  backuplity:
+    container_name: backuplity
+    build:
+      context: ./
+      dockerfile: ./dockerfile
+    image: backuplity:1.0.0
+    restart: always
+    environment:
+      - TIME_ZONE=${TIME_ZONE:-Europe/Moscow}
+      - CRON=${CRON:-0 * * * *}
+      - BACKUPS_COUNT=${BACKUPS_COUNT:-7}
+      - BACKUP_PREFIX=${BACKUP_PREFIX:-backup}
+      - BACKUP_ASAP_ENABLED=${BACKUP_ASAP_ENABLED:-false}
+      - BACKUP_ASAP_TEMPLATE=${BACKUP_ASAP_TEMPLATE:-}
+      - BACKUP_EXCLUDES_EXTRA=${BACKUP_EXCLUDES_EXTRA:-}
+      - STORAGE_PREFIX=${STORAGE_PREFIX:?lost STORAGE_PREFIX variable}
+      - YA_DISK_ENABLED=${YA_DISK_ENABLED:-false}
+      - YA_DISK_TOKEN=${YA_DISK_TOKEN:-}
+      - S3_ENABLED=${S3_ENABLED:-false}
+      - S3_ENDPOINT=${S3_ENDPOINT:-}
+      - S3_BUCKET=${S3_BUCKET:-}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY:-}
+      - S3_SECRET_KEY=${S3_SECRET_KEY:-}
+    tty: true
+    volumes:
+      - ${HOME}:/backup
+      - ${HOME}/.backup:/tmp
+    networks:
+      - default
+
+networks:
+  default:
+    enable_ipv6: ${ENABLE_IPV6:-true}
