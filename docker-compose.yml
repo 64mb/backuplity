@@ -4,7 +4,7 @@ services:
     build:
       context: ./
       dockerfile: ./dockerfile
-    image: backuplity:1.0.0
+    image: ghcr.io/64mb/backuplity:1.0.0
     restart: always
     environment:
       - TIME_ZONE=${TIME_ZONE:-Europe/Moscow}
