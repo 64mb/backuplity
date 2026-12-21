@@ -73,6 +73,6 @@ development  Development  Documents  Music  Pictures
 
 ### 🚫 Built-in excludes
 
-`node_modules` · `build` · `dist` · `.terraform` · `cache` · `sock` · `ctl.sock`
+`node_modules` · `build` · `dist` · `target/debug` · `target/release` · `.mobile-prototype-runtime` · `.e2e-runtime` · `kiri/guest/out` · `.terraform` · `cache` · `sock` · `ctl.sock`
 
 Extra excludes can be added via `BACKUP_EXCLUDES_EXTRA`.
